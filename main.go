@@ -239,6 +239,10 @@ func mimeOf(name string) string {
 		return "image/jp2"
 	case strings.HasSuffix(name, ".jbig2"):
 		return "image/x-jbig2"
+	case strings.HasSuffix(name, ".zip"):
+		return "application/zip"
+	case strings.HasSuffix(name, ".json"):
+		return "application/json"
 	case strings.HasSuffix(name, ".samples"):
 		return "application/octet-stream"
 	}

@@ -55,9 +55,9 @@ event's is the tag.
 
 ## What is on the ribbon, and what is beside the page
 
-Thirteen tabs: **Home** · **Pages** · **Sheet** · **Marks** · **Stamp** ·
+Fourteen tabs: **Home** · **Pages** · **Sheet** · **Marks** · **Stamp** ·
 **Sign** · **File** · **Contents** · **Redraw** · **Protect** · **Read** · **Mark up** ·
-**Hand over**. Five of them exist because a measurement forced a split rather
+**Hand over** · **Workflow** (below). Five of them exist because a measurement forced a split rather
 than because a list was planned. Two different gates do the forcing: a crowded
 *strip* shrinks its controls to wordless 28-pixel icons, and a crowded *panel*
 runs its last rows past the room it is given, where a control can only be
@@ -185,6 +185,46 @@ written and read back, so what it lists is what would come out of Save.
 Every change is applied to the document, written out, and read back before
 it is drawn — so what is on the screen is what would come out of Save,
 rather than a picture of what was meant to happen.
+
+## The Workflow tab: BentoPDF's workflow builder, on ops
+
+The **Workflow** tab is [BentoPDF](https://github.com/alam00000/bentopdf)'s PDF
+Workflow Builder, and it needs no document open: a workflow chooses its own files.
+There is **one engine**, `github.com/go-pdfkit/ops/workflow`, and the tab asks it
+every question that is about workflows — whether two sockets may be joined
+(`Check`), whether a file is acceptable (`Parse`, with its caps), what a node
+does (`Run`), how it is written (`Marshal`) and which BentoPDF node types exist
+(`Mapping`). What the tab adds is only what ops cannot know: where a box is
+drawn, which setting is a text box and which a list, and where templates are kept.
+
+- **Find a step** searches the toolbox by name, type or category and a click adds
+  it. A BentoPDF node ops cannot run is **listed, dimmed**, and a click says why in
+  ops' own words, so the list shows what BentoPDF has that this does not.
+- **The canvas** is toolkit's `NodeGraph` widget over a model the tab mirrors from
+  the workflow, so the tab draws and hit-tests nothing itself. Drag from a step's
+  output socket to another's input socket to join them. A join ops would refuse —
+  a second wire into a single socket, a cycle, something after Encrypt, a wire
+  that fans out too far — is refused at the socket with ops' sentence. Select a
+  wire and press **Delete** to cut it. Drag a step to move it, the empty page or
+  the wheel to pan, **Ctrl+wheel** to zoom (`0` resets the view), and press
+  **Delete** to remove the selected step.
+- **Settings** of the selected step are built from its controls: text, numbers,
+  lists and ticks. A password is a masked box kept **in this page's memory only**:
+  it reaches no export, no template, no status line and no error, and leaving the
+  tab lets go of it.
+- **Run it** runs the graph with per-step status (*done*, *failed*, the file count
+  on an input) and the failing step in red. The output is one PDF, or a `.zip`
+  when several output steps give several files, handed over through the
+  ordinary Save.
+- **Keep it / Open kept / Forget** save named templates in the browser's own
+  storage, passwords blanked. **Export** and **Import** read and write BentoPDF's
+  own `.json`, and a test loads a BentoPDF-style file and checks that it
+  re-exports equivalently. An imported file is untrusted: it goes through
+  `workflow.Parse` and its caps, and a refused file changes nothing.
+
+The surface grew from 1000 to 1100 pixels wide for this tab: with fourteen tabs
+the strip ran under the quick access bar, and a press on the last tab landed on
+the bar.
 
 ## Where you are in it
 

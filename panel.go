@@ -19,6 +19,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -117,12 +118,15 @@ const (
 	// Stamp panel's rows are all one line tall. It places the same kind of thing
 	// the Stamp tab's picture does, beside the same two answers.
 	groupSign = "Sign"
+	// WORKFLOW IS BENTOPDF'S WORKFLOW BUILDER: a graph of steps run by ops, on a
+	// canvas of its own. See flow.go.
+	groupWorkflow = "Workflow"
 )
 
 // groupNames is the order they are offered in.
 var groupNames = []string{
 	groupPages, groupSheet, groupMarks, groupStamp, groupSign, groupFile, groupContents, groupRedraw,
-	groupProtect, groupRead, groupMarkUp, groupHandOver,
+	groupProtect, groupRead, groupMarkUp, groupHandOver, groupWorkflow,
 }
 
 // tools is the tool panel: which group is open, the widgets of every group
@@ -327,7 +331,9 @@ func everythingAllowed() map[string]*mvvm.Observable[bool] {
 // body is the panel of the group now open, built the first time it is asked
 // for and kept afterwards.
 func (s *state) body() toolkit.Widget {
-	if w, ok := s.tools.built[s.tools.open]; ok {
+	// ⛔ The Workflow panel is built afresh each time: it shows the node that is
+	// selected, which every press on the canvas may change.
+	if w, ok := s.tools.built[s.tools.open]; ok && s.tools.open != groupWorkflow {
 		return w
 	}
 	var rows *column
@@ -354,6 +360,8 @@ func (s *state) body() toolkit.Widget {
 		rows = s.redrawGroup()
 	case groupHandOver:
 		rows = s.handOverGroup()
+	case groupWorkflow:
+		rows = s.flowGroup()
 	default:
 		rows = s.fileGroup()
 	}
@@ -589,7 +597,7 @@ func buttons(ws ...toolkit.Widget) toolkit.Widget {
 // panel is put away or another one takes its place: a box nobody can see any
 // more must not go on taking the arrow keys that turn the pages.
 func (s *state) settle() {
-	for _, e := range s.typing {
+	for _, e := range slices.Concat(s.typing, s.flow.typing) {
 		e.SetFocused(false)
 	}
 }

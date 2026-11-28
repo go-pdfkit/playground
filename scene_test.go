@@ -41,7 +41,13 @@ type fakeHost struct {
 	mode      string
 	storedAs  []string
 	onSysDark func(bool)
+
+	// kept is what the Workflow tab has asked to have remembered.
+	kept string
 }
+
+func (h *fakeHost) Templates() string         { return h.kept }
+func (h *fakeHost) StoreTemplates(all string) { h.kept = all }
 
 func (h *fakeHost) SystemDark() bool                { return h.sysDark }
 func (h *fakeHost) OnSystemDarkChange(f func(bool)) { h.onSysDark = f }

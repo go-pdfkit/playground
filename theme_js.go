@@ -95,6 +95,35 @@ func (browser) StoreThemeMode(mode string) {
 	s.Call("setItem", themeKey, mode)
 }
 
+// workflowsKey is where the Workflow tab's named graphs are kept.
+const workflowsKey = "pdfkit.app.workflows"
+
+// Templates is what is stored: one JSON object, or "" when there is nothing or
+// the browser will not say. What comes back is parsed as input, never trusted.
+func (browser) Templates() string {
+	s := storage()
+	if !s.Truthy() {
+		return ""
+	}
+	v := s.Call("getItem", workflowsKey)
+	if v.Type() != js.TypeString {
+		return ""
+	}
+	return v.String()
+}
+
+// StoreTemplates replaces what is stored. A failure is swallowed for the reason
+// StoreThemeMode's is: private windows and full quotas throw, and the graphs
+// then last as long as the tab.
+func (browser) StoreTemplates(all string) {
+	s := storage()
+	if !s.Truthy() {
+		return
+	}
+	defer func() { _ = recover() }()
+	s.Call("setItem", workflowsKey, all)
+}
+
 // storage is window.localStorage, or a zero Value when the browser will not
 // give it up — reading the property itself throws where site data is blocked.
 func storage() (v js.Value) {

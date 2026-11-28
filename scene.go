@@ -7,6 +7,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/go-pdfkit/extract"
@@ -52,12 +53,23 @@ type host interface {
 	// visits. An unreadable or absent value reads as "system" (parseThemeMode).
 	ThemeMode() string
 	StoreThemeMode(mode string)
+	// Templates and StoreTemplates keep the Workflow tab's named graphs between
+	// visits: one JSON object, name to workflow. What is read back is input like
+	// any other and is parsed as such; a password is never in it.
+	Templates() string
+	StoreTemplates(all string)
 }
 
 // The size of the surface the workbench is laid out on. The canvas keeps its
 // aspect in the page, so this is a design size rather than a pixel count.
+//
+// ⛔ 1100 and not 1000, because the Workflow tab was the thirteenth: the tab
+// strip shares its row with the quick access bar, which starts 155 pixels from
+// the right edge, and thirteen tabs ran 54 pixels into it — so a press on the
+// last tab landed on the bar's Open button. Everything is laid out from this
+// number, which is why a tab costs a constant and not a rename of the others.
 const (
-	surfaceW = 1000
+	surfaceW = 1100
 	surfaceH = 720
 )
 
@@ -149,6 +161,9 @@ type state struct {
 	w, h  int
 	theme *toolkit.Theme
 	host  host
+
+	// flow is the Workflow tab's graph: its own, not the open document's.
+	flow *flow
 
 	ribbon *toolkit.Ribbon
 	// acts is one Action per verb, by id: what the ribbon's controls run and
@@ -325,7 +340,7 @@ type state struct {
 
 // newState builds the workbench.
 func newState(w, h int, h2 host) *state {
-	s := &state{w: w, h: h, theme: toolkit.DefaultLight(), host: h2, at: 1, tools: newTools()}
+	s := &state{w: w, h: h, theme: toolkit.DefaultLight(), host: h2, at: 1, tools: newTools(), flow: newFlow()}
 	s.tools.pad = newSignPad(s.fail)
 	// Undo and Clear follow whether the pad holds ink: the pad says when that
 	// changes, and the verbs are asked again.
@@ -689,6 +704,12 @@ var (
 // there when there is nothing to draw.
 func (s *state) renderPage() {
 	s.railView, s.railMore = nil, false
+	// ⛔ The Workflow tab is not about the open document: it has a graph of its
+	// own, which is worked on with no document at all.
+	if s.tools.open == groupWorkflow {
+		s.show(s.flowSurface())
+		return
+	}
 	if s.doc == nil {
 		s.show(s.empty)
 		return
@@ -1117,7 +1138,7 @@ func (s *state) toCaret(ev toolkit.Event) bool {
 // decides who an arrow key belongs to: a word somebody is in the middle of
 // writing, or the pages.
 func (s *state) caret() *toolkit.Entry {
-	for _, e := range s.typing {
+	for _, e := range slices.Concat(s.typing, s.flow.typing) {
 		if e.Focused() {
 			return e
 		}
@@ -1135,6 +1156,8 @@ func (s *state) handleKeyDown(key string) bool {
 		return true
 	}
 	switch key {
+	case "Delete", "Backspace":
+		return s.flowDelete()
 	case "ArrowLeft", "PageUp":
 		s.step(-1)
 		return true

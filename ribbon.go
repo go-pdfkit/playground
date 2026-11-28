@@ -196,6 +196,15 @@ var ribbonTabs = []struct {
 		// sentence. The Pages tab is what pages there ARE and in what order.
 		{"Pieces", []string{"split"}},
 	}},
+	// WORKFLOW IS THE LAST TAB AND THE ONE THAT IS NOT ABOUT THE OPEN DOCUMENT:
+	// it is BentoPDF's workflow builder, a graph of steps run by ops, whose
+	// verbs need no document and so are on whenever the tab is.
+	{groupWorkflow, []verbGroup{
+		{"Run", []string{"wfRun", "wfFiles"}},
+		{"Keep", []string{"wfKeep", "wfLoad", "wfForget"}},
+		{"File", []string{"wfExport", "wfImport"}},
+		{"Graph", []string{"wfRemove", "wfClear"}},
+	}},
 }
 
 type verbGroup struct {
@@ -509,6 +518,53 @@ var verbs = map[string]verb{
 		label: "Sign and download", tip: "Sign the document as it stands with the chosen certificate and the password typed beside it, and download <name>_signed.pdf. Further edits give an unsigned document.",
 		icon: "shield-check", large: true,
 		run: (*state).signCert,
+	},
+
+	// Workflow.
+	"wfRun": {
+		label: "Run it", tip: "Run the workflow from its input steps to its output step, and download what comes out: one PDF, or a .zip when there are several.",
+		icon: "play", large: true,
+		run: (*state).flowRun, when: (*state).flowAnytime,
+	},
+	"wfFiles": {
+		label: "Choose PDFs", tip: "Choose the PDFs the selected input step starts from. They are read in this tab, never uploaded.",
+		icon: "folder",
+		run:  (*state).flowFiles, when: (*state).flowTakesFiles,
+	},
+	"wfKeep": {
+		label: "Keep it", tip: "Keep this workflow in this browser under the name typed beside. Passwords are never kept.",
+		icon: "floppy-disk", large: true,
+		run: (*state).flowKeep, when: (*state).flowAnytime,
+	},
+	"wfLoad": {
+		label: "Open kept", tip: "Open the kept workflow the list beside is on.",
+		icon: "page-plus",
+		run:  (*state).flowLoad, when: (*state).flowAnytime,
+	},
+	"wfForget": {
+		label: "Forget kept", tip: "Delete the kept workflow the list beside is on.",
+		icon: "trash",
+		run:  (*state).flowForget, when: (*state).flowAnytime,
+	},
+	"wfExport": {
+		label: "Export .json", tip: "Download the workflow as BentoPDF's own .json, which BentoPDF opens as it is. Passwords are not in it.",
+		icon: "download", large: true,
+		run: (*state).flowExport, when: (*state).flowAnytime,
+	},
+	"wfImport": {
+		label: "Import .json", tip: "Open a workflow .json from BentoPDF or from here. A file that is not one, or is too large, is refused.",
+		icon: "upload",
+		run:  (*state).flowImport, when: (*state).flowAnytime,
+	},
+	"wfRemove": {
+		label: "Remove step", tip: "Take the selected step off the canvas, with its wires. Delete and Backspace do the same.",
+		icon: "xmark", large: true,
+		run: (*state).flowRemove, when: (*state).flowHasNode,
+	},
+	"wfClear": {
+		label: "Clear all", tip: "Empty the canvas.",
+		icon: "refresh",
+		run:  (*state).flowClear, when: (*state).flowAnytime,
 	},
 
 	// File.
@@ -981,6 +1037,10 @@ func (s *state) followTab(i int) {
 	// ⛔ A certificate and its password are held only while the Sign tab is open.
 	if next := tabGroup(i); s.tools.open == groupSign && next != groupSign {
 		s.wipeSecrets()
+	}
+	// ⛔ Passwords typed for a workflow's steps are held only while its tab is.
+	if s.tools.open == groupWorkflow && tabGroup(i) != groupWorkflow {
+		s.flow.wipe()
 	}
 	s.tools.open = tabGroup(i)
 	name := s.tools.open
