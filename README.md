@@ -221,6 +221,10 @@ drawn, which setting is a text box and which a list, and where templates are kep
   own `.json`, and a test loads a BentoPDF-style file and checks that it
   re-exports equivalently. An imported file is untrusted: it goes through
   `workflow.Parse` and its caps, and a refused file changes nothing.
+- **An OCR step is bounded like the OCR tab**: a page is drawn at most 12 million
+  pixels big (a page that cannot fit even at 36 DPI is refused), and a whole run
+  stops after ten minutes, drawing and reading included. A run is one thread of
+  the tab, so neither is optional (`workflow.Options.OCRMaxPixels` and `Timeout`).
 
 The surface grew from 1000 to 1100 pixels wide for this tab: with fourteen tabs
 the strip ran under the quick access bar, and a press on the last tab landed on

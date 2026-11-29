@@ -614,8 +614,11 @@ func (f *flow) run() (string, []byte, error) {
 			}
 		}
 	}
+	// ⛔ An OCRNode draws and reads a page in the one thread of the tab: it gets
+	// the page cap and the total time of the OCR tab, not ops' defaults.
 	res, err := workflow.Run(context.Background(), &f.wf, f.inputs, workflow.Options{
 		Secrets: f.secrets, Recognizer: f.recognizer, MaxPages: flowMaxPages, MaxInputBytes: flowMaxBytes, MaxOutputBytes: flowMaxBytes,
+		OCRMaxPixels: ocrMaxPixels, Timeout: ocrTimeout,
 	})
 	f.status, f.failed = map[string]workflow.Status{}, ""
 	if res != nil {
