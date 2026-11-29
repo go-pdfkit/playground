@@ -11,6 +11,7 @@ package main
 import (
 	"archive/zip"
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -112,12 +113,25 @@ func (s *state) readingView(src *reader.Document) toolkit.Widget {
 	return s.imagesView(src)
 }
 
+// textBudget is pageBudget unless a test says otherwise.
+var textBudget = pageBudget
+
+// pageText is what a page says, read within a budget: a page a file made up can
+// hold far more operations than anyone reads, and this runs on the thread that
+// draws the window. A page that runs out of time says so rather than returning
+// half of its text.
+func pageText(src *reader.Document, page int) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), textBudget)
+	defer cancel()
+	return extract.TextContext(ctx, src, page)
+}
+
 // lineH is how tall one line of a reading is.
 var lineH = 16
 
 // textView is everything the page says, in reading order.
 func (s *state) textView(src *reader.Document) toolkit.Widget {
-	text, err := extract.Text(src, s.at)
+	text, err := pageText(src, s.at)
 	if err != nil {
 		return toolkit.NewLabel("this page cannot be read: " + err.Error())
 	}
@@ -295,7 +309,7 @@ func (s *state) textAsFile() {
 		s.fail(msg)
 		return
 	}
-	text, err := extract.Text(src, s.at)
+	text, err := pageText(src, s.at)
 	if err != nil {
 		s.fail("this page cannot be read: " + err.Error())
 		return
