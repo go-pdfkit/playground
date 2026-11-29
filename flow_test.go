@@ -71,8 +71,8 @@ func TestTheToolboxListsWhatOpsCannotRunWithOpsOwnReason(t *testing.T) {
 	if unsupported == 0 || legacy == 0 {
 		t.Fatalf("expected both unsupported and legacy types in the catalogue, got %d and %d", unsupported, legacy)
 	}
-	if flowByType["OCRNode"] == nil || flowByType["OCRNode"].Reason == "" {
-		t.Error("OCRNode should be listed, and refused")
+	if flowByType["OCRNode"] == nil || flowByType["OCRNode"].Reason != "" {
+		t.Error("OCRNode should be listed, and offered")
 	}
 }
 
@@ -141,6 +141,15 @@ func TestEverySupportedTypeJoinsBetweenAnInputAndADownloadAndRuns(t *testing.T) 
 		}
 		if issues := workflow.Check(&f.wf); workflow.HasError(issues) {
 			t.Errorf("%s: %v", ty.Type, issues)
+			continue
+		}
+		if ty.Type == "OCRNode" {
+			// ⛔ THE MODEL IS THE PERSON'S, so a run without one says where to get
+			// it, in the page's words and not the command line's; the run with one
+			// is ocr_test.go's, which has no 4 MB model to load here.
+			if _, _, err := f.run(); err == nil || !strings.Contains(err.Error(), "Load OCR model") {
+				t.Errorf("OCRNode without a model said %v", err)
+			}
 			continue
 		}
 		name, data, err := f.run()

@@ -217,6 +217,9 @@ type state struct {
 	// still in flight when a wipe happens finds the count changed and drops what
 	// it was given instead of holding the certificate again.
 	p12Gen uint64
+	// ocrName is the OCR model file chosen; the model itself is in flow.recognizer,
+	// which the Workflow tab's OCR node reads too.
+	ocrName string
 	// form is what the document asks to be filled in, when it asks anything,
 	// and showingForm says the panel is up instead of the page.
 	form        *filling
