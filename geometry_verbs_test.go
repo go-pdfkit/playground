@@ -3,6 +3,7 @@ package main
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/go-pdfkit/reader"
 )
@@ -109,6 +110,28 @@ func TestStraighteningSaysWhatItMeasured(t *testing.T) {
 	}
 	if !strings.Contains(s.note, "already level") {
 		t.Errorf("a straight scan was not reported as level: %q", s.note)
+	}
+}
+
+// ⛔ STRAIGHTENING HAS A BUDGET, as drawing a page has: a document of many
+// large pages used to be measured with no time limit but five minutes a page,
+// and the button gave no way out. When the whole run's time is over the verb
+// says so and leaves the document as it was.
+func TestStraighteningStopsWhenItsTimeIsOver(t *testing.T) {
+	was := deskewTotal
+	t.Cleanup(func() { deskewTotal = was })
+	deskewTotal = time.Nanosecond
+	s := shown(t, samplePDF(t, 2))
+	before := pagesOfDoc(t, s)
+	s.deskew()
+	if !strings.Contains(s.note, "deadline") {
+		t.Errorf("the status line says %q", s.note)
+	}
+	if strings.Contains(s.note, "measured") {
+		t.Errorf("a run out of time reports a measurement: %q", s.note)
+	}
+	if got := pagesOfDoc(t, s); got != before {
+		t.Errorf("the document went from %d to %d pages", before, got)
 	}
 }
 
