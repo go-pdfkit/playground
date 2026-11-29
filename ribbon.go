@@ -92,6 +92,7 @@ var ribbonTabs = []struct {
 		// ⛔ ON THIS TAB BECAUSE IT TAKES THE SAME RANGE and the Pages tab had no
 		// room left: a tenth control there took five others to wordless icons.
 		{"Fonts", []string{"outlineText"}},
+		{"Scan", []string{"ocr", "ocrModel"}},
 	}},
 	// ⛔⛔ THE STAMP, THE HEADER AND FOOTER AND THE PICTURE MOVED OFF MARKS
 	// because its PANEL ran out of room: adding the two boxes a header and a
@@ -395,6 +396,18 @@ var verbs = map[string]verb{
 	// a reader will reach for the wrong one: cropping cuts the page down to
 	// part of itself, this sets the sheet it is on. A page cropped to a
 	// postcard on A4 paper is still on A4.
+	// ⛔ TWO VERBS, because the model is a file the person chooses (it is not
+	// bundled and nothing is fetched): see ocr.go.
+	"ocrModel": {
+		label: "Load OCR model", tip: "Choose a tesseract English .traineddata file (about 4 MB). It is not bundled and nothing is downloaded; it stays in this page's memory.",
+		icon: "upload",
+		run:  (*state).ocrChoose,
+	},
+	"ocr": {
+		label: "Make it searchable", tip: "Read the text of a scanned document and put it invisibly over each page, so it can be searched and copied. Needs a model loaded first; a large scan can take a while.",
+		icon: "text-magnifying-glass", large: true,
+		run: (*state).ocr,
+	},
 	"resize": {
 		label: "Set the paper", tip: "Put the pages the range names on the sheet size chosen beside it. It changes the paper, not what is drawn on it.",
 		icon: "ruler-combine",

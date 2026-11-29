@@ -29,6 +29,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/go-images/ocr/lstm"
 	"github.com/go-pdfkit/ops/workflow"
 	"github.com/go-widgets/mvvm"
 	"github.com/go-widgets/toolkit"
@@ -117,6 +118,12 @@ var flowControls = map[string][]flowControl{
 	"DeskewNode": {
 		num("skewThreshold", "Skew threshold", "0 to 45", 0.5),
 		num("processingDpi", "Resolution", "36 to 600", 150),
+	},
+	// ⛔ NEEDS A MODEL THE PERSON LOADED (the Marks tab's "Load OCR model"): a
+	// workflow never fetches one, and run says so before ops does.
+	"OCRNode": {
+		num("resolution", "Resolution", "1 to 4", 3),
+		tick("binarize", "Binarize"),
 	},
 
 	"EncryptNode": {secret("userPassword", "Password to open"), secret("ownerPassword", "Password to change")},
@@ -258,6 +265,10 @@ type flow struct {
 	// both in memory only.
 	inputs  map[string][]workflow.File
 	secrets map[string]map[string]string
+
+	// recognizer is the OCR model the person loaded, nil until they do. It is
+	// never fetched or bundled: see ocr.go.
+	recognizer *lstm.Recognizer
 
 	search, name *mvvm.Observable[string]
 	saved        *mvvm.Observable[int]
@@ -596,8 +607,15 @@ func (f *flow) load(b []byte) error {
 // ⛔ The error is ops' and is shown as it is: no password is ever put in one, and
 // a test with a wrong password holds it to that.
 func (f *flow) run() (string, []byte, error) {
+	if f.recognizer == nil {
+		for _, n := range f.wf.Nodes {
+			if n.Type == "OCRNode" {
+				return "", nil, errors.New("OCR needs a model: choose \"Load OCR model\" on the Marks tab first")
+			}
+		}
+	}
 	res, err := workflow.Run(context.Background(), &f.wf, f.inputs, workflow.Options{
-		Secrets: f.secrets, MaxPages: flowMaxPages, MaxInputBytes: flowMaxBytes, MaxOutputBytes: flowMaxBytes,
+		Secrets: f.secrets, Recognizer: f.recognizer, MaxPages: flowMaxPages, MaxInputBytes: flowMaxBytes, MaxOutputBytes: flowMaxBytes,
 	})
 	f.status, f.failed = map[string]workflow.Status{}, ""
 	if res != nil {

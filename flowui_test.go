@@ -174,7 +174,7 @@ func TestTheToolboxFindsBySearchAndAddsByClick(t *testing.T) {
 
 func TestAnUnsupportedRowIsMarkedSaysWhyAndAddsNothing(t *testing.T) {
 	s, _ := flowOpen(t)
-	s.flow.search.Set("ocr")
+	s.flow.search.Set("docx")
 	s.draw(buffer())
 	tb := s.flow.toolbox
 	if len(tb.Items) == 0 || !strings.HasSuffix(tb.Items[0], "(not available)") {
@@ -834,7 +834,7 @@ func TestAWorkflowWithAWireTheCanvasCannotHoldStillLoads(t *testing.T) {
 func TestANodeIsNamedAsUnavailableWhenItsTypeCannotRunHere(t *testing.T) {
 	s, _ := flowOpen(t)
 	s.flow.wf.Nodes = append(s.flow.wf.Nodes,
-		workflow.Node{ID: "o", Type: "OCRNode", Position: workflow.Position{X: 30, Y: 30}, Controls: map[string]any{}},
+		workflow.Node{ID: "o", Type: "PdfToDocxNode", Position: workflow.Position{X: 30, Y: 30}, Controls: map[string]any{}},
 		workflow.Node{ID: "m", Type: "MysteryNode", Position: workflow.Position{X: 30, Y: 130}, Controls: map[string]any{}})
 	s.flow.sel = "o"
 	s.flow.mirror()
