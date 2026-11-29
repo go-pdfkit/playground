@@ -3,15 +3,15 @@ module github.com/go-pdfkit/playground
 go 1.27.4
 
 require (
-	github.com/go-gfx/gfx v0.42.1-0.20261129110435-b28ae2a7b683
+	github.com/go-gfx/gfx v0.43.1
 	github.com/go-images/ocr v0.2.0
 	github.com/go-opentype/fonts v0.14.0
 	github.com/go-pdfkit/convert v0.16.0
-	github.com/go-pdfkit/extract v0.11.1-0.20261129110439-b4bb9e51498b
+	github.com/go-pdfkit/extract v0.11.1-0.20261129144044-e883ceedcf23
 	github.com/go-pdfkit/forms v0.6.0
 	github.com/go-pdfkit/ops v0.45.2-0.20261129131343-44cd992b9aa9
-	github.com/go-pdfkit/reader v0.20.1-0.20261129111440-6224873b3676
-	github.com/go-pdfkit/render v0.71.1-0.20261129130019-e6a48f8f8462
+	github.com/go-pdfkit/reader v0.21.0
+	github.com/go-pdfkit/render v0.71.1-0.20261129182126-ab5d20a49182
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.19.0
 	github.com/go-widgets/toolkit v0.416.0

@@ -71,6 +71,12 @@ func (browser) Open(done func(name string, data []byte)) {
 		}
 		file := files.Index(0)
 		name := file.Get("name").String()
+		if overOpenCap(file.Get("size").Float()) {
+			// Never read: the callback gets no bytes and says it cannot open.
+			input.Set("value", "")
+			done(name, nil)
+			return nil
+		}
 		read(file, func(data []byte) {
 			// The same file may be chosen twice running; clearing the value
 			// makes the second choice raise an event of its own.
@@ -114,6 +120,15 @@ func (browser) OpenMany(done func([]chosen)) {
 		for i := range n {
 			file := files.Index(i)
 			out[i].name = file.Get("name").String()
+			if overOpenCap(file.Get("size").Float()) {
+				// Never read; it arrives as a file of no bytes.
+				left--
+				if left == 0 {
+					input.Set("value", "")
+					done(out)
+				}
+				continue
+			}
 			read(file, func(data []byte) {
 				out[i].data = data
 				left--
