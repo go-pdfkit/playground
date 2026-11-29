@@ -13,10 +13,18 @@
 package main
 
 import (
+	"context"
 	"fmt"
+	"time"
 
 	"github.com/go-pdfkit/ops"
 )
+
+// What straightening may spend: a page's drawing gets deskewPage, and the whole
+// run deskewTotal. deskewTotal is a variable so a test can run out of it.
+const deskewPage = 30 * time.Second
+
+var deskewTotal = 5 * time.Minute
 
 // divide cuts every page into a grid of smaller pages, each holding its own
 // part of the original.
@@ -78,7 +86,12 @@ func (s *state) poster() {
 func (s *state) deskew() {
 	var found []ops.PageSkew
 	if !s.changeSaying("", func(d *ops.Doc) error {
-		skews, err := d.Deskew(ops.DeskewOptions{})
+		// Bounded as drawing a page is: each page gets deskewPage, and the whole
+		// run deskewTotal, so a document of many large scans ends rather than
+		// holding the button for five minutes a page.
+		ctx, cancel := context.WithTimeout(context.Background(), deskewTotal)
+		defer cancel()
+		skews, err := d.DeskewContext(ctx, ops.DeskewOptions{Timeout: deskewPage})
 		found = skews
 		return err
 	}) {
