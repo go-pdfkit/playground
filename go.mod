@@ -9,9 +9,9 @@ require (
 	github.com/go-pdfkit/convert v0.16.0
 	github.com/go-pdfkit/extract v0.11.1-0.20261129201008-678eae5c9f3a
 	github.com/go-pdfkit/forms v0.6.0
-	github.com/go-pdfkit/ops v0.45.2-0.20261129131343-44cd992b9aa9
+	github.com/go-pdfkit/ops v0.45.2-0.20261130201307-18fd75026765
 	github.com/go-pdfkit/reader v0.21.1
-	github.com/go-pdfkit/render v0.71.1-0.20261129182126-ab5d20a49182
+	github.com/go-pdfkit/render v0.71.1-0.20261129201036-16f500a6c999
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.19.0
 	github.com/go-widgets/toolkit v0.416.0
