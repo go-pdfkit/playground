@@ -77,7 +77,7 @@ jobs:
         run: |
           # The service worker caches this list; if a file it names is not
           # here the app installs and then fails to start with no network.
-          for f in index.html sw.js manifest.webmanifest wasm_exec.js main.wasm; do
+          for f in index.html sw.js manifest.webmanifest wasm_exec.js boot.js main.wasm; do
             test -s "web/$f" || { echo "::error::web/$f is missing or empty"; exit 1; }
           done
 
