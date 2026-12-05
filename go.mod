@@ -7,11 +7,11 @@ require (
 	github.com/go-images/ocr v0.2.0
 	github.com/go-opentype/fonts v0.14.0
 	github.com/go-pdfkit/convert v0.17.1
-	github.com/go-pdfkit/extract v0.11.1
+	github.com/go-pdfkit/extract v0.11.2-0.20261205212610-4340bd23ac4a
 	github.com/go-pdfkit/forms v0.6.0
-	github.com/go-pdfkit/ops v0.45.2-0.20261202223057-15fc5481f35c
-	github.com/go-pdfkit/reader v0.22.0
-	github.com/go-pdfkit/render v0.71.1-0.20261201102513-d300b7a42af3
+	github.com/go-pdfkit/ops v0.45.2-0.20261205213124-5fde76d904a1
+	github.com/go-pdfkit/reader v0.22.1-0.20261205210842-c411ea16dabd
+	github.com/go-pdfkit/render v0.71.1-0.20261205212610-281bc1cf158b
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.22.0
 	github.com/go-widgets/toolkit v0.418.0
@@ -34,7 +34,7 @@ require (
 	github.com/go-ooxml/opc v0.2.1 // indirect
 	github.com/go-opentype/opentype v0.27.0 // indirect
 	github.com/go-opentype/shape v0.7.0 // indirect
-	github.com/go-pdfkit/pdffont v0.4.0 // indirect
+	github.com/go-pdfkit/pdffont v0.4.1-0.20261205211829-6868c3ae9ae5 // indirect
 	github.com/go-pdfkit/pdfkit v0.24.0 // indirect
 	github.com/go-pdfkit/xfa v0.22.0 // indirect
 	github.com/go-richdoc/richdoc v0.10.0 // indirect
