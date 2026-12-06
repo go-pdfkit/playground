@@ -43,8 +43,8 @@ github.com/go-pdfkit/extract v0.11.2-0.20261206054334-3f9e052b2ffb h1:73Iaql1x7J
 github.com/go-pdfkit/extract v0.11.2-0.20261206054334-3f9e052b2ffb/go.mod h1:ezxHcwReH5C9dxy3bFGdp5C5KMooA2xNPJ4mJJOCMj4=
 github.com/go-pdfkit/forms v0.6.0 h1:FJ5oHoIMMdbtVYWsyEEbZ8WFoJtSCdlYrjHE9hTSqxY=
 github.com/go-pdfkit/forms v0.6.0/go.mod h1:WZD05vH5x34pL7kOp4lVf1yOFsW7wpffj/ZqnHfsVUs=
-github.com/go-pdfkit/ops v0.45.2-0.20261206070505-75b432e2ee7c h1:fRXE7kV8RyGFuThf2hFLRZKde8eiSbWGnBhPvybki0c=
-github.com/go-pdfkit/ops v0.45.2-0.20261206070505-75b432e2ee7c/go.mod h1:ZkOdNLIbxsa8iD5FeVresOtdky6Ivb9qoAAzBHFonOU=
+github.com/go-pdfkit/ops v0.45.2-0.20261206082918-882d6b251549 h1:qnf68va0S4zd0TA+zP9aJsHjNw2fTKf4RTrBc0GpnbA=
+github.com/go-pdfkit/ops v0.45.2-0.20261206082918-882d6b251549/go.mod h1:ZkOdNLIbxsa8iD5FeVresOtdky6Ivb9qoAAzBHFonOU=
 github.com/go-pdfkit/pdffont v0.4.1-0.20261206054214-296032e97a61 h1:AxybEje7NpxkBR4jBgK5alqAN2gtyGbZwbAslyCcyYs=
 github.com/go-pdfkit/pdffont v0.4.1-0.20261206054214-296032e97a61/go.mod h1:tJs8JaUX4PgMbVFGEfh0FG17hM0QBM6MMPOrXHY6n50=
 github.com/go-pdfkit/pdfkit v0.24.0 h1:Fa1pKdruJlWsGYHasDjngFOKZcE+PccdGxcbUKQx3P8=
