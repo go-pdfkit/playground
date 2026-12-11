@@ -24,7 +24,7 @@
 // cache name alone would have shipped THIS build and left the trap armed for
 // the next one.
 const CACHE = 'pdf-workbench-v2';
-const SHELL = ['./', './index.html', './wasm_exec.js', './main.wasm', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './wasm_exec.js', './boot.js', './main.wasm', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
