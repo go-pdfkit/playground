@@ -9,7 +9,7 @@ require (
 	github.com/go-pdfkit/convert v0.17.1
 	github.com/go-pdfkit/extract v0.11.1
 	github.com/go-pdfkit/forms v0.6.0
-	github.com/go-pdfkit/ops v0.45.2-0.20261208114444-77beae9393f1
+	github.com/go-pdfkit/ops v0.45.2-0.20261211161057-da43d953f77c
 	github.com/go-pdfkit/reader v0.22.0
 	github.com/go-pdfkit/render v0.71.1-0.20261208114632-4a20a10dca5e
 	github.com/go-widgets/mvvm v0.15.0
@@ -48,6 +48,6 @@ require (
 	github.com/go-widgets/vcs v0.1.0 // indirect
 	github.com/tannevaled/gobig2 v0.2.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
