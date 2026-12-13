@@ -1,6 +1,6 @@
 module github.com/go-pdfkit/playground
 
-go 1.27.5
+go 1.27.4
 
 require (
 	github.com/go-gfx/gfx v0.45.0
@@ -9,9 +9,9 @@ require (
 	github.com/go-pdfkit/convert v0.17.1
 	github.com/go-pdfkit/extract v0.11.2-0.20261210211141-31f2253e4b91
 	github.com/go-pdfkit/forms v0.6.0
-	github.com/go-pdfkit/ops v0.45.2-0.20261212235946-cf0044f6eab3
+	github.com/go-pdfkit/ops v0.45.2-0.20261213000456-94a528c922d9
 	github.com/go-pdfkit/reader v0.22.1-0.20261212230217-c6cf4f11b94f
-	github.com/go-pdfkit/render v0.71.1-0.20261212230517-99266c19d098
+	github.com/go-pdfkit/render v0.71.1-0.20261213000611-f20ccb162ba9
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.22.0
 	github.com/go-widgets/toolkit v0.423.0
@@ -48,6 +48,6 @@ require (
 	github.com/go-widgets/vcs v0.1.0 // indirect
 	github.com/tannevaled/gobig2 v0.2.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
