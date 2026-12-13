@@ -32,6 +32,21 @@ const SHELL = ['./', './index.html', './wasm_exec.js', './boot.js', './main.wasm
 // the rest the oldest go first, once there are more than MAX_ENTRIES.
 const MAX_ENTRIES = 64;
 
+// ⛔ ...and so is each entry. 64 entries of unbounded size is still unbounded:
+// one response of a gigabyte is kept whole. A file outside the shell is kept
+// only when it DECLARES a length no larger than MAX_ENTRY_BYTES; one that does
+// not declare a length (chunked) cannot be checked and is not kept. The shell
+// is exempt, it is the page itself (main.wasm alone is many megabytes).
+const MAX_ENTRY_BYTES = 8 * 1024 * 1024;
+
+function keepable(req, res) {
+  if (!res || !res.ok) return false;
+  const shell = SHELL.map((u) => new URL(u, self.location).href);
+  if (shell.includes(req.url)) return true;
+  const n = Number(res.headers.get('content-length'));
+  return Number.isFinite(n) && n >= 0 && res.headers.has('content-length') && n <= MAX_ENTRY_BYTES;
+}
+
 function trim(c) {
   return c.keys().then((reqs) => {
     const shell = SHELL.map((u) => new URL(u, self.location).href);
@@ -65,7 +80,7 @@ self.addEventListener('fetch', (e) => {
       .then((res) => {
         // Only a real answer is worth keeping. A 404 cached as the shell is an
         // offline workbench that opens on an error page.
-        if (res && res.ok) {
+        if (keepable(e.request, res)) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy).then(() => trim(c))).catch(() => {});
         }

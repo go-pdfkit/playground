@@ -54,7 +54,8 @@ func TestTheServiceWorkerBoundsItsCache(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"MAX_ENTRIES", "function trim(", "then(() => trim(c))", "c.delete(r)"} {
+	for _, want := range []string{"MAX_ENTRIES", "function trim(", "then(() => trim(c))", "c.delete(r)",
+		"MAX_ENTRY_BYTES", "function keepable(", "keepable(e.request, res)", "content-length"} {
 		if !strings.Contains(string(sw), want) {
 			t.Errorf("the service worker's cache is unbounded: %q is gone", want)
 		}
