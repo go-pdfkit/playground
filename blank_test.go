@@ -103,6 +103,26 @@ func TestAPageThatCannotBeDrawnIsNotBlank(t *testing.T) {
 	}
 }
 
+// A page the CEILING refused is not a page that could not be drawn: it aborts
+// the verb, and nothing is dropped on the strength of a half-read document.
+func TestACeilingRefusalAbortsDropBlank(t *testing.T) {
+	was := drawPage
+	t.Cleanup(func() { drawPage = was })
+	drawPage = func(*reader.Document, int, render.Options) (*raster.Image, error) {
+		return nil, render.ErrTooLarge
+	}
+	h := &fakeHost{name: "scan.pdf", file: mixedPDF(t, true, false)}
+	s := newState(surfaceW, surfaceH, h)
+	s.open()
+	s.dropBlank()
+	if s.doc.PageCount() != 2 {
+		t.Errorf("%d pages left; the verb went on after the ceiling refused", s.doc.PageCount())
+	}
+	if !strings.Contains(s.note, "could not be checked") || !strings.Contains(s.note, "page 1") {
+		t.Errorf("it said %q", s.note)
+	}
+}
+
 func TestNothingOpenToLookAt(t *testing.T) {
 	s := newState(surfaceW, surfaceH, &fakeHost{})
 	s.dropBlank()
