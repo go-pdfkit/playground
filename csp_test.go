@@ -32,6 +32,35 @@ func TestThePageCarriesAContentSecurityPolicy(t *testing.T) {
 	}
 }
 
+// The policy lets the wasm compile ('wasm-unsafe-eval') but never lets script
+// text run as code: no 'unsafe-eval' of its own.
+func TestThePolicyNamesNoUnsafeEval(t *testing.T) {
+	page, err := os.ReadFile(filepath.Join("web", "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(page)
+	if !strings.Contains(s, "'wasm-unsafe-eval'") {
+		t.Fatal("the control is blind: the policy no longer names 'wasm-unsafe-eval'")
+	}
+	if strings.Contains(s, "'unsafe-eval'") {
+		t.Error("the policy allows 'unsafe-eval'")
+	}
+}
+
+// The service worker's cache is bounded and keeps the shell.
+func TestTheServiceWorkerBoundsItsCache(t *testing.T) {
+	sw, err := os.ReadFile(filepath.Join("web", "sw.js"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"MAX_ENTRIES", "function trim(", "then(() => trim(c))", "c.delete(r)"} {
+		if !strings.Contains(string(sw), want) {
+			t.Errorf("the service worker's cache is unbounded: %q is gone", want)
+		}
+	}
+}
+
 // The policy does not allow inline script, so the page holds none: every
 // <script> names a file, and the policy names no 'unsafe-inline' for scripts.
 // The bootstrap lives in web/boot.js, and the offline shell lists it.

@@ -26,6 +26,20 @@
 const CACHE = 'pdf-workbench-v2';
 const SHELL = ['./', './index.html', './wasm_exec.js', './boot.js', './main.wasm', './manifest.webmanifest'];
 
+// ⛔ The cache is bounded. Every successful GET was kept, so a page that asks
+// for many distinct URLs under this origin (a query string per request is
+// enough) filled the visitor's disk without limit. The shell is always kept; of
+// the rest the oldest go first, once there are more than MAX_ENTRIES.
+const MAX_ENTRIES = 64;
+
+function trim(c) {
+  return c.keys().then((reqs) => {
+    const shell = SHELL.map((u) => new URL(u, self.location).href);
+    const extra = reqs.filter((r) => !shell.includes(r.url));
+    return Promise.all(extra.slice(0, Math.max(0, reqs.length - MAX_ENTRIES)).map((r) => c.delete(r)));
+  });
+}
+
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) =>
@@ -53,7 +67,7 @@ self.addEventListener('fetch', (e) => {
         // offline workbench that opens on an error page.
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          caches.open(CACHE).then((c) => c.put(e.request, copy).then(() => trim(c))).catch(() => {});
         }
         return res;
       })
