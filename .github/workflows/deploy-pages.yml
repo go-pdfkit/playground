@@ -25,7 +25,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # ⛔ The WHOLE history, because the status line says `git describe`
           # and describe needs the TAGS. The default checkout is one commit
@@ -33,12 +33,12 @@ jobs:
           # made to not fail and print something that is not a version.
           fetch-depth: 0
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           # Pinned, not `stable`. wasm_exec.js is copied out of the toolchain
           # below and MUST match the compiler that built the binary beside it;
           # an unpinned toolchain changes both with no commit to point at.
-          go-version: '1.27.4'
+          go-version: '1.27.5'
 
       - name: Build the wasm binary, with the version it is built from in it
         env:
@@ -91,9 +91,9 @@ jobs:
       # workflow gets cannot make it. Pages is turned on once, out of band
       # (`gh api -X POST repos/go-pdfkit/playground/pages -f build_type=workflow`),
       # which is what the landing repository already does.
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: web
 
@@ -113,4 +113,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
