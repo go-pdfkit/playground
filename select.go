@@ -44,7 +44,8 @@ func (s *state) runsFor(src *reader.Document, page int, stamp [2]uint64) []extra
 	if got, read := s.runs[page]; read {
 		return got
 	}
-	runs, _ := extractRuns(src, page)
+	runs, err := extractRuns(src, page)
+	s.textUnreadable(page, err)
 	// Never nil once read, so a page that genuinely carries no text is
 	// remembered as carrying none rather than read again on every frame.
 	if runs == nil {
@@ -52,6 +53,19 @@ func (s *state) runsFor(src *reader.Document, page int, stamp [2]uint64) []extra
 	}
 	s.runs[page] = runs
 	return runs
+}
+
+// textUnreadable says on the status line that a page's text could not be read.
+//
+// ⛔ The error of extract.Runs used to be dropped, so a page the delivery
+// ceiling refused looked like a page with no words on it: no selection, no
+// search hit, no link title, and nothing said why. A refusal is a reason the
+// reader is owed.
+func (s *state) textUnreadable(page int, err error) {
+	if err == nil {
+		return
+	}
+	s.note = fmt.Sprintf("the text of page %d could not be read: %v", page, err)
 }
 
 // textRuns is the text of every page on screen, placed where it is drawn.

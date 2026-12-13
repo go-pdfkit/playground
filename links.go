@@ -98,7 +98,8 @@ func (s *state) linkList(src *reader.Document) []bookmark {
 			break
 		}
 		if _, read := words[l.Page]; !read {
-			runs, _ := extractRuns(src, l.Page)
+			runs, err := extractRuns(src, l.Page)
+			s.textUnreadable(l.Page, err)
 			words[l.Page] = runs
 		}
 		out = append(out, bookmark{
