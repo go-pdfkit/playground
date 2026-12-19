@@ -14,7 +14,7 @@ require (
 	github.com/go-pdfkit/render v0.71.1-0.20261214152715-8157c6264d7e
 	github.com/go-widgets/mvvm v0.15.0
 	github.com/go-widgets/painter v0.22.0
-	github.com/go-widgets/toolkit v0.433.1
+	github.com/go-widgets/toolkit v0.437.0
 	github.com/go-widgets/webcanvas v0.17.1
 )
 
