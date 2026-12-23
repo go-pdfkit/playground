@@ -1463,8 +1463,9 @@ judges every row `have`, `partly`, `elsewhere`, `missing` or `declined`, each wi
 a witness. Its second table, **The Acrobat Pro table** (`bentogap --table acrobat`;
 README section "The Acrobat Pro table"), does the same for Adobe Acrobat Pro's
 features, and a test makes the two tables agree where a row overlaps a BentoPDF
-row. OCR is the example: it was `missing` in both until v0.62.0 and is `have` in
-both now.
+row. OCR is the example: BentoPDF's *OCR PDF* row said `missing` until v0.62.0,
+and bentogap's next release records it as `have`, linked to the Acrobat row
+*Recognise text (searchable)*.
 
 ## The rest of the family
 
