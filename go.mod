@@ -3,18 +3,18 @@ module github.com/go-pdfkit/playground
 go 1.27.5
 
 require (
-	github.com/go-gfx/gfx v0.45.0
+	github.com/go-gfx/gfx v0.45.1
 	github.com/go-images/ocr v0.2.0
 	github.com/go-opentype/fonts v0.14.0
 	github.com/go-pdfkit/convert v0.17.1
-	github.com/go-pdfkit/extract v0.11.2-0.20261213104902-090e1eb68e76
+	github.com/go-pdfkit/extract v0.12.0
 	github.com/go-pdfkit/forms v0.6.0
-	github.com/go-pdfkit/ops v0.45.2-0.20261213085238-bb2e01440c48
-	github.com/go-pdfkit/reader v0.22.1-0.20261213101744-9ce7d91aee2f
-	github.com/go-pdfkit/render v0.71.1-0.20261213110724-5655ce72f7d6
-	github.com/go-widgets/mvvm v0.15.0
+	github.com/go-pdfkit/ops v0.46.0
+	github.com/go-pdfkit/reader v0.23.0
+	github.com/go-pdfkit/render v0.72.1
+	github.com/go-widgets/mvvm v0.16.0
 	github.com/go-widgets/painter v0.22.0
-	github.com/go-widgets/toolkit v0.423.0
+	github.com/go-widgets/toolkit v0.440.6
 	github.com/go-widgets/webcanvas v0.17.1
 )
 
@@ -34,16 +34,16 @@ require (
 	github.com/go-ooxml/opc v0.2.1 // indirect
 	github.com/go-opentype/opentype v0.27.0 // indirect
 	github.com/go-opentype/shape v0.7.0 // indirect
-	github.com/go-pdfkit/pdffont v0.4.1-0.20261213104746-1cb514ad6000 // indirect
+	github.com/go-pdfkit/pdffont v0.5.0 // indirect
 	github.com/go-pdfkit/pdfkit v0.24.0 // indirect
 	github.com/go-pdfkit/xfa v0.22.0 // indirect
 	github.com/go-richdoc/richdoc v0.10.0 // indirect
 	github.com/go-simd/boxfilter v0.2.0 // indirect
-	github.com/go-simd/floats v0.44.0 // indirect
+	github.com/go-simd/floats v0.44.1 // indirect
 	github.com/go-simd/highway v0.0.14 // indirect
 	github.com/go-simd/int8dot v0.1.0 // indirect
 	github.com/go-typeset/bidi v0.3.1 // indirect
-	github.com/go-widgets/data v0.3.0 // indirect
+	github.com/go-widgets/data v0.4.0 // indirect
 	github.com/go-widgets/textinput v0.1.1 // indirect
 	github.com/go-widgets/vcs v0.1.0 // indirect
 	github.com/tannevaled/gobig2 v0.2.0 // indirect
