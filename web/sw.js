@@ -24,7 +24,36 @@
 // cache name alone would have shipped THIS build and left the trap armed for
 // the next one.
 const CACHE = 'pdf-workbench-v2';
-const SHELL = ['./', './index.html', './wasm_exec.js', './main.wasm', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './wasm_exec.js', './boot.js', './main.wasm', './manifest.webmanifest'];
+
+// ⛔ The cache is bounded. Every successful GET was kept, so a page that asks
+// for many distinct URLs under this origin (a query string per request is
+// enough) filled the visitor's disk without limit. The shell is always kept; of
+// the rest the oldest go first, once there are more than MAX_ENTRIES.
+const MAX_ENTRIES = 64;
+
+// ⛔ ...and so is each entry. 64 entries of unbounded size is still unbounded:
+// one response of a gigabyte is kept whole. A file outside the shell is kept
+// only when it DECLARES a length no larger than MAX_ENTRY_BYTES; one that does
+// not declare a length (chunked) cannot be checked and is not kept. The shell
+// is exempt, it is the page itself (main.wasm alone is many megabytes).
+const MAX_ENTRY_BYTES = 8 * 1024 * 1024;
+
+function keepable(req, res) {
+  if (!res || !res.ok) return false;
+  const shell = SHELL.map((u) => new URL(u, self.location).href);
+  if (shell.includes(req.url)) return true;
+  const n = Number(res.headers.get('content-length'));
+  return Number.isFinite(n) && n >= 0 && res.headers.has('content-length') && n <= MAX_ENTRY_BYTES;
+}
+
+function trim(c) {
+  return c.keys().then((reqs) => {
+    const shell = SHELL.map((u) => new URL(u, self.location).href);
+    const extra = reqs.filter((r) => !shell.includes(r.url));
+    return Promise.all(extra.slice(0, Math.max(0, reqs.length - MAX_ENTRIES)).map((r) => c.delete(r)));
+  });
+}
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -51,9 +80,9 @@ self.addEventListener('fetch', (e) => {
       .then((res) => {
         // Only a real answer is worth keeping. A 404 cached as the shell is an
         // offline workbench that opens on an error page.
-        if (res && res.ok) {
+        if (keepable(e.request, res)) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          caches.open(CACHE).then((c) => c.put(e.request, copy).then(() => trim(c))).catch(() => {});
         }
         return res;
       })

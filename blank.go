@@ -44,7 +44,11 @@ func (s *state) dropBlank() {
 		s.fail(msg)
 		return
 	}
-	blanks := blankPages(src, s.fitScale(src))
+	blanks, err := blankPages(src, s.fitScale(src))
+	if err != nil {
+		s.fail("these pages could not be checked: " + err.Error())
+		return
+	}
 	if len(blanks) == 0 {
 		s.fail("every page of this document carries something")
 		return
@@ -73,13 +77,22 @@ func (s *state) dropBlank() {
 //
 // Over two hundred real government forms — 773 pages — this drops 42, which is
 // 5.4%, and refuses nine documents outright as blank throughout.
-func blankPages(src *reader.Document, fit float64) []int {
+//
+// A page the CEILING refused is not "a page that cannot be drawn" either: it is
+// the document being over what this call may spend, and it aborts the verb with
+// that error. It was counted as data, and a document whose pages the ceiling
+// stopped half way was dropped-blank-paged as if it had been read.
+func blankPages(src *reader.Document, fit float64) ([]int, error) {
+	defer src.HoldOperation()() // the pages are one operation, bounded together
 	var out []int
 	for p := 1; p <= src.PageCount(); p++ {
 		img, err := drawPage(src, p, render.Options{
 			Scale:       blankScale * fit,
 			MaxDuration: pageBudget,
 		})
+		if ops.IsRefusal(err) {
+			return nil, fmt.Errorf("page %d: %w", p, err)
+		}
 		if err != nil || img == nil || img.W*img.H == 0 {
 			continue
 		}
@@ -94,7 +107,7 @@ func blankPages(src *reader.Document, fit float64) []int {
 			out = append(out, p)
 		}
 	}
-	return out
+	return out, nil
 }
 
 // rangeOf writes page numbers the way the verbs read them, collapsing runs so

@@ -1,6 +1,6 @@
 module github.com/go-pdfkit/playground
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/go-gfx/gfx v0.45.1
@@ -9,7 +9,7 @@ require (
 	github.com/go-pdfkit/convert v0.17.1
 	github.com/go-pdfkit/extract v0.12.0
 	github.com/go-pdfkit/forms v0.6.0
-	github.com/go-pdfkit/ops v0.45.2-0.20261216121030-54c07858836f
+	github.com/go-pdfkit/ops v0.46.0
 	github.com/go-pdfkit/reader v0.23.0
 	github.com/go-pdfkit/render v0.72.1
 	github.com/go-widgets/mvvm v0.16.0
