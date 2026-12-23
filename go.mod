@@ -12,9 +12,9 @@ require (
 	github.com/go-pdfkit/ops v0.45.2-0.20261216121030-54c07858836f
 	github.com/go-pdfkit/reader v0.23.0
 	github.com/go-pdfkit/render v0.72.1
-	github.com/go-widgets/mvvm v0.15.0
+	github.com/go-widgets/mvvm v0.16.0
 	github.com/go-widgets/painter v0.22.0
-	github.com/go-widgets/toolkit v0.440.1
+	github.com/go-widgets/toolkit v0.440.6
 	github.com/go-widgets/webcanvas v0.17.1
 )
 
@@ -43,7 +43,7 @@ require (
 	github.com/go-simd/highway v0.0.14 // indirect
 	github.com/go-simd/int8dot v0.1.0 // indirect
 	github.com/go-typeset/bidi v0.3.1 // indirect
-	github.com/go-widgets/data v0.3.0 // indirect
+	github.com/go-widgets/data v0.4.0 // indirect
 	github.com/go-widgets/textinput v0.1.1 // indirect
 	github.com/go-widgets/vcs v0.1.0 // indirect
 	github.com/tannevaled/gobig2 v0.2.0 // indirect
