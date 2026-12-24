@@ -1447,6 +1447,26 @@ GOOS=js GOARCH=wasm go build -o web/main.wasm .
 then serve `web/` over HTTP. `web/wasm_exec.js` comes from the Go
 distribution and must match the toolchain that built the binary.
 
+## OCR: making a scan searchable
+
+Since v0.62.0 the workbench has an **OCR** tool, BentoPDF's *OCR PDF*:
+**Make it searchable** (Marks tab, after **Load OCR model**) recognises the words of a scanned page and lays them over
+it as an invisible text layer, so the page can be searched and copied from while
+it still looks like the scan. The engine is `go-pdfkit/ops` (`ocr.go`, also
+`pdfops ocr`); the same step is available as an OCR node in the Workflow tab above.
+Limit: English (`eng`) only, with the model supplied by the user.
+
+## How the gap with BentoPDF and Acrobat is counted
+
+[**bentogap**](https://github.com/go-pdfkit/bentogap) reads BentoPDF's tool list and
+judges every row `have`, `partly`, `elsewhere`, `missing` or `declined`, each with
+a witness. Its second table, **The Acrobat Pro table** (`bentogap --table acrobat`;
+README section "The Acrobat Pro table"), does the same for Adobe Acrobat Pro's
+features, and a test makes the two tables agree where a row overlaps a BentoPDF
+row. OCR is the example: BentoPDF's *OCR PDF* row said `missing` until v0.62.0,
+and bentogap's next release records it as `have`, linked to the Acrobat row
+*Recognise text (searchable)*.
+
 ## The rest of the family
 
 [**reader**](https://github.com/go-pdfkit/reader) reads and writes the format ·
