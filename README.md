@@ -509,14 +509,13 @@ same gesture gives `the first chapter`.
 
 A PDF never draws a space: it moves the pen. So where a word ends is a
 judgement, and `Run.Space` — which is supposed to be the width of a space —
-comes back as the font **size** on real documents
+came back as the font **size** on real documents
 ([extract#28](https://github.com/go-pdfkit/extract/issues/28), closed in
-`extract` v0.13.1; the fallback below stays). Text drawn mirrored, at a negative
-size or horizontal scale, is read like upright text since v0.13.2. The threshold
-was half of that: 5 points at 10pt text, where a real word gap is 3.2 and a gap
-between two letters 0.15, so every gap failed and no space was ever found. A
-space that cannot be one is now distrusted, and a face that reports a
-believable number is still believed.
+`extract` v0.13.1; the fallback stays). The threshold was half of that number:
+5 points at 10pt text, where a real word gap is 3.2 and a gap between two
+letters 0.15, so every gap failed and no space was ever found. A space that
+cannot be one is now distrusted, and a face that reports a believable number is
+still believed.
 
 **A run is measured against its own box.** Everything the selection does inside
 a run — where the caret lands, how wide a covered run is lit, where a mark gets
@@ -875,6 +874,9 @@ piece of text with where it sits, plus the grids, as JSON.
 ⛔ **A PDF page holds no tables.** It holds text put at places, and a table is
 what a reader sees when those places line up — so these are an inference, and
 the labels say so rather than promising something the file cannot declare.
+Since `extract` v0.13.2, page text and tables drawn mirrored (a negative font
+size or horizontal scale) are read like upright text. Selection, search and
+links do not gain from this yet.
 
 Two things found while adding them:
 
