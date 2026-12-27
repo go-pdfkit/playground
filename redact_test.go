@@ -109,8 +109,9 @@ func TestRedactingTheSelectionTakesItOutOfTheFile(t *testing.T) {
 	}
 	// ⛔ And it says what it did in the words that matter, because a reader who
 	// believes a redaction is a black rectangle is the person this is for.
-	if !strings.Contains(s.note, "gone from the file, not covered") {
-		t.Errorf("the status line does not say the text was removed: %q", s.note)
+	// ⛔ While ops#133 is open it must not promise the text is gone.
+	if !strings.Contains(s.note, "rotated text can stay in the file (ops #133)") {
+		t.Errorf("the status line does not warn about ops#133: %q", s.note)
 	}
 	if !s.sel.IsEmpty() {
 		t.Error("the selection is still lit after the words were removed")

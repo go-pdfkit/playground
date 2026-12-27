@@ -50,6 +50,12 @@ func (s *state) readGroup() *column {
 // page through the selection: the two boxes those verbs read.
 func (s *state) markUpGroup() *column {
 	box := newColumn()
+	// First, so it is on screen without scrolling when Redact is reached for.
+	// The line of air above it is for 390 pixels wide, where the toolbar of the
+	// squeezed picture pane spills over the top of the panel and would cross out
+	// the first words.
+	box.add(toolkit.NewLabel(""), bareH())
+	s.redactNotice(box)
 	box.add(s.commentRow(), labelledH())
 	box.add(s.entryRow("Replace with", "what the page should say instead",
 		s.tools.replacement), labelledH())

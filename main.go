@@ -241,6 +241,11 @@ func (browser) Save(name string, data []byte) {
 	js.Global().Get("URL").Call("revokeObjectURL", url)
 }
 
+// Browse opens an address in another tab, which gets no handle back on this one.
+func (browser) Browse(url string) {
+	js.Global().Call("open", url, "_blank", "noopener,noreferrer")
+}
+
 // mimeOf is what a file handed back is, taken from what it is called.
 //
 // Not everything the workbench hands over is a document: a picture pulled off

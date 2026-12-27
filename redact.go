@@ -31,7 +31,27 @@ import (
 	"fmt"
 
 	"github.com/go-pdfkit/ops"
+	"github.com/go-widgets/toolkit"
 )
+
+// ⛔ THE KNOWN DEFECT, said while its fix waits (go-pdfkit/ops#133): Redact can
+// return no error while rotated text is still in the file. The panel says it
+// before anything is saved, and the status line repeats it after a redaction.
+// Both go when the playground takes an ops release that carries the fix.
+const (
+	redactIssueURL = "https://github.com/go-pdfkit/ops/issues/133"
+	redactWarning  = "Known problem: rotated text can stay in the file even when Redact reports success. " +
+		"Do not rely on it for sensitive documents until it is fixed (ops issue #133)."
+)
+
+// redactNotice adds the warning, and the way to the issue, to a panel.
+func (s *state) redactNotice(box *column) {
+	warning := toolkit.NewLabel(redactWarning)
+	warning.Wrap = true
+	box.add(warning, warning.HeightFor(rowsW))
+	read := toolkit.NewButton("Read the issue", func() { s.host.Browse(redactIssueURL) })
+	box.add(read, bareH())
+}
 
 // redactSelection removes the selected words from the document and paints the
 // space they occupied.
@@ -57,7 +77,7 @@ func (s *state) redactSelection() {
 	if chars != 1 {
 		note += "s"
 	}
-	note += fmt.Sprintf(" from %d %s — the text is gone from the file, not covered",
+	note += fmt.Sprintf(" from %d %s — WARNING: rotated text can stay in the file (ops #133)",
 		len(rs), pages)
 	if s.changeSaying(note, func(d *ops.Doc) error { return d.Redact(rs...) }) {
 		s.sel.Clear()
