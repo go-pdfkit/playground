@@ -510,7 +510,9 @@ same gesture gives `the first chapter`.
 A PDF never draws a space: it moves the pen. So where a word ends is a
 judgement, and `Run.Space` — which is supposed to be the width of a space —
 comes back as the font **size** on real documents
-([extract#28](https://github.com/go-pdfkit/extract/issues/28)). The threshold
+([extract#28](https://github.com/go-pdfkit/extract/issues/28), closed in
+`extract` v0.13.1; the fallback below stays). Text drawn mirrored, at a negative
+size or horizontal scale, is read like upright text since v0.13.2. The threshold
 was half of that: 5 points at 10pt text, where a real word gap is 3.2 and a gap
 between two letters 0.15, so every gap failed and no space was ever found. A
 space that cannot be one is now distrusted, and a face that reports a
