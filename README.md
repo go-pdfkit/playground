@@ -563,6 +563,10 @@ said *"1 line"* for the same gesture.
 
 ## Redacting a passage
 
+> ⚠ **Known problem:** rotated text can stay in the file even when this tool
+> reports success. Do not rely on it for sensitive documents until it is fixed
+> ([go-pdfkit/ops#133](https://github.com/go-pdfkit/ops/issues/133)).
+
 **Redact**, on the same tab, takes the selected words **out of the file**. It is
 the only verb on the Read tab that destroys anything, and the only one a saved
 document cannot be talked out of.
@@ -571,8 +575,8 @@ document cannot be talked out of.
 stays in the page's content stream, so anybody can copy it out from under the
 box, and `pdfops text` prints it. So this removes the operator that drew the
 text, and the status line says which it did —
-*"removed 17 characters from 1 page — the text is gone from the file, not
-covered"*.
+*"removed 17 characters from 1 page — WARNING: rotated text can stay in the
+file (ops #133)"*.
 
 It sits next to the selection rather than on Protect because a selection is made
 two controls away: a reader drags across a passage and the verb has to be where

@@ -767,7 +767,7 @@ var verbs = map[string]verb{
 	// thinks a redaction is a black rectangle is the person this feature is for,
 	// and the label is where they find out otherwise.
 	"redactText": {
-		label: "Redact", tip: "Remove the words selected on the page from the file itself — not a black box over them, which anybody could copy the text out from under. It refuses, and says why, where it cannot remove them completely.",
+		label: "Redact", tip: "Remove the words selected on the page from the file itself — not a black box over them, which anybody could copy the text out from under. Known problem: rotated text can stay in the file even when it reports success (ops issue #133).",
 		icon: "erase", large: true,
 		run:  (*state).redactSelection,
 		when: func(s *state) bool { return !s.sel.IsEmpty() },

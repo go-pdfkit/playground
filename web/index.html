@@ -32,6 +32,7 @@
   #pct { font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   .note { color: #99a0b5; font-size: .9rem; text-align: center; margin-top: 18px; max-width: 46ch; }
   .note strong { color: #e8eaf2; font-weight: 600; }
+  .warn a { color: #5eead4; }
   #err { display: none; color: #ff6b60; font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: .85rem; white-space: pre-wrap; margin: 14px 0; max-width: 90vw; overflow: auto; }
   #err.show { display: block; }
@@ -60,6 +61,9 @@
     <p class="note">Everything happens on this machine. There is <strong>no server</strong> to send a
       file to: the whole tool is one program your browser downloaded once, and it keeps
       working with the network off.</p>
+    <p class="note warn"><strong>Known problem with Redact:</strong> rotated text can stay in the file even
+      when this tool reports success. Do not rely on it for sensitive documents until it is fixed.
+      <a href="https://github.com/go-pdfkit/ops/issues/133" rel="noopener noreferrer">ops issue #133</a></p>
   </div>
 </div>
 <!-- ⛔⛔ EVERY SHAPE `Open` ACCEPTS IS NAMED HERE, or the file dialog does not

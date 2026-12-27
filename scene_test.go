@@ -44,8 +44,12 @@ type fakeHost struct {
 
 	// kept is what the Workflow tab has asked to have remembered.
 	kept string
+
+	// browsed is every address the workbench asked to have opened.
+	browsed []string
 }
 
+func (h *fakeHost) Browse(url string)         { h.browsed = append(h.browsed, url) }
 func (h *fakeHost) Templates() string         { return h.kept }
 func (h *fakeHost) StoreTemplates(all string) { h.kept = all }
 

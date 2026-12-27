@@ -44,6 +44,8 @@ type host interface {
 	OpenCapped(max int, done func(name string, data []byte, tooLarge bool))
 	// Save hands a file to the person under the given name.
 	Save(name string, data []byte)
+	// Browse opens an address in another tab, when the person asks for it.
+	Browse(url string)
 	// SystemDark says whether the page is being shown in a dark colour scheme,
 	// and OnSystemDarkChange calls back when that changes — it can change while
 	// the tab is open, which is the whole reason the second one exists.
